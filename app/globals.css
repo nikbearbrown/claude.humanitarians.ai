@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   HAI DESIGN SYSTEM — claude.humanitarians.ai
+   Brand authority: humanitarians_html / globals.css + CLAUDE.md
+
+   Named palette (--hai-*):
+     obsidian   #1B1B1B  — primary text           17.22:1 AAA on white
+     blood-red  #7A0000  — primary / danger        11.5:1  AAA on white
+     warm-clay  #A89068  — callout surface          3.06:1 AA large on white (decorative only for body text)
+     dim-gray   #4A4D4F  — secondary accent         8.52:1 AAA on white
+     mist       #797C7F  — muted text               4.2:1  AA large on white
+     silver     #8F8F8F  — borders                  3.23:1 AA large on white (border only)
+     pure-white #FFFFFF  — page background
+
+   Semantic aliases (--p-*): kept so catalog components compile without changes.
+   Values remapped to HAI equivalents.
+
+   WCAG notes on new mapping:
+     --p-ink       #1B1B1B on #FFFFFF → 17.22:1 ✓ AAA
+     --p-ink-soft  #4A4D4F on #FFFFFF →  8.52:1 ✓ AAA
+     --p-ink-muted #797C7F on #FFFFFF →  4.2:1  ✓ AA large
+     --p-terra     #A89068 on #FFFFFF →  3.06:1 ✓ AA large (decorative only — not meaning-bearing)
+     --p-blue      #0072B2 on #FFFFFF →  4.92:1 ✓ AA (meaning-bearing)
+     --p-vermilion #7A0000 on #FFFFFF → 11.5:1  ✓ AAA (meaning-bearing, replaces old orange)
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* ── Named HAI palette tokens ── */
+:root {
+  --hai-obsidian:  #1B1B1B;
+  --hai-blood-red: #7A0000;
+  --hai-warm-clay: #A89068;
+  --hai-dim-gray:  #4A4D4F;
+  --hai-mist:      #797C7F;
+  --hai-silver:    #8F8F8F;
+  --hai-white:     #FFFFFF;
+
+  /* ── Semantic aliases — catalog components use these ── */
+  --p-bg:            #FFFFFF;
+  --p-bg-card:       #F9F9F9;
+  --p-ink:           #1B1B1B;   /* obsidian  17.22:1 ✓ AAA */
+  --p-ink-soft:      #4A4D4F;   /* dim-gray   8.52:1 ✓ AAA */
+  --p-ink-muted:     #797C7F;   /* mist       4.2:1  ✓ AA large */
+  --p-terra:         #A89068;   /* warm-clay  3.06:1 — DECORATION ONLY on white */
+  --p-blue:          #0072B2;   /* meaning    4.92:1 ✓ AA */
+  --p-vermilion:     #7A0000;   /* blood-red 11.5:1  ✓ AAA */
+  --p-border:        rgba(27, 27, 27, 0.10);
+  --p-border-strong: rgba(27, 27, 27, 0.22);
+
+  /* ── Typography ── */
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --font-sans:  var(--font-inter), system-ui, sans-serif;
+
+  /* ── shadcn/ui semantic tokens — light (HAI palette) ── */
+  --background:             0 0% 100%;    /* pure-white  */
+  --foreground:             0 0% 11%;     /* obsidian    */
+  --card:                   0 0% 100%;
+  --card-foreground:        0 0% 11%;
+  --popover:                0 0% 100%;
+  --popover-foreground:     0 0% 11%;
+  --primary:                0 100% 24%;   /* blood-red #7A0000 */
+  --primary-foreground:     0 0% 100%;
+  --secondary:              38 40% 97%;
+  --secondary-foreground:   0 0% 11%;
+  --muted:                  38 40% 97%;
+  --muted-foreground:       0 0% 49%;     /* mist */
+  --accent:                 38 27% 53%;   /* warm-clay */
+  --accent-foreground:      0 0% 11%;
+  --destructive:            0 100% 24%;   /* blood-red */
+  --destructive-foreground: 0 0% 100%;
+  --border:                 0 0% 56%;     /* silver */
+  --input:                  0 0% 56%;
+  --ring:                   0 100% 24%;   /* blood-red */
+  --highlight:              0 100% 24%;
+  --highlight-foreground:   0 0% 100%;
+  --radius:                 0.5rem;
+}
+
+/* ── Dark mode ── */
+.dark {
+  --p-bg:            #171717;
+  --p-bg-card:       #1F1F1F;
+  --p-ink:           #F5F5F5;
+  --p-ink-soft:      #B0B0B0;
+  --p-ink-muted:     #797C7F;
+  --p-terra:         #A89068;
+  --p-blue:          #4DAAF0;
+  --p-vermilion:     #B24040;
+  --p-border:        rgba(255, 255, 255, 0.10);
+  --p-border-strong: rgba(255, 255, 255, 0.22);
+
+  --background:             0 0% 9%;
+  --foreground:             0 0% 96%;
+  --card:                   0 0% 13%;
+  --card-foreground:        0 0% 96%;
+  --popover:                0 0% 13%;
+  --popover-foreground:     0 0% 96%;
+  --primary:                0 100% 35%;
+  --primary-foreground:     0 0% 100%;
+  --secondary:              0 0% 20%;
+  --secondary-foreground:   0 0% 96%;
+  --muted:                  0 0% 17%;
+  --muted-foreground:       0 0% 63%;
+  --accent:                 38 22% 32%;
+  --accent-foreground:      0 0% 96%;
+  --destructive:            0 100% 38%;
+  --destructive-foreground: 0 0% 100%;
+  --border:                 0 0% 30%;
+  --input:                  0 0% 30%;
+  --ring:                   0 100% 35%;
+  --highlight:              0 100% 38%;
+  --highlight-foreground:   0 0% 100%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  ::selection {
+    @apply bg-highlight text-highlight-foreground;
+  }
+  ::-moz-selection {
+    @apply bg-highlight text-highlight-foreground;
+  }
+}
+
+/* ── Interaction helpers ── */
+.catalog-card:hover {
+  border-color: var(--p-vermilion) !important;
+}
+
+/* ── Copy button flash ── */
+@keyframes flash-copied {
+  0%   { background: var(--p-vermilion); color: #fff; }
+  100% { background: transparent; }
+}
+.copy-flash {
+  animation: flash-copied 0.6s ease-out forwards;
+}
+
+/* ── Responsive helpers ── */
+@media (max-width: 768px) {
+  .hero-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
