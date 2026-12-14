@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'unsafe-inline' https://www.googletagmanager.com; connect-src https://*.google-analytics.com https://www.googletagmanager.com; img-src https://*.google-analytics.com https://www.googletagmanager.com">
+<title>Optional page visit measurement</title>
+<script>
+'use strict'
+;(() => {
+  const origin = 'https://claude.humanitarians.ai'
+  const id = 'G-X79V5TCHN4'
+  const paths = new Set(["/", "/about", "/criteria", "/books", "/essays", "/projects", "/talks", "/tools", "/videos"])
+  // Never activate as a standalone page or on an unsanitized bridge URL.
+  if (window.parent === window || window.location.origin !== origin ||
+      window.location.search || window.location.hash || document.referrer) return
+
+  function initialize(event) {
+    const message = event.data
+    if (event.source !== window.parent || event.origin !== origin ||
+        message?.type !== 'hai-public-page-view-v1' || !paths.has(message.path)) return
+    window.removeEventListener('message', initialize)
+    const page = { page_location: origin + message.path, page_referrer: '', page_title: message.path }
+    const noAds = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' }
+    window.dataLayer = []
+    function gtag() { window.dataLayer.push(arguments) }
+    gtag('consent', 'default', { analytics_storage: 'denied', ...noAds })
+    gtag('consent', 'update', { analytics_storage: 'granted', ...noAds })
+    gtag('js', new Date())
+    gtag('config', id, {
+      send_page_view: false,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      url_passthrough: false,
+      ...page,
+    })
+    gtag('event', 'page_view', { send_to: id, ...page })
+
+    const script = document.createElement('script')
+    script.async = true
+    script.referrerPolicy = 'no-referrer'
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id
+    document.head.appendChild(script)
+  }
+  window.addEventListener('message', initialize)
+})()
+</script>
+</html>

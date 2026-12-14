@@ -1,3 +1,4 @@
+import OptionalPageAnalytics from '@/components/OptionalPageAnalytics'
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import { ThemeProvider } from '@/components/theme-provider'
@@ -5,7 +6,6 @@ import { Inter } from 'next/font/google'
 import Header from '@/components/Header/Header'
 import Footer from '@/components/Footer/Footer'
 import { Analytics } from '@vercel/analytics/react'
-import { GoogleAnalytics } from '@next/third-parties/google'
 import './globals.css'
 import { cn } from '@/lib/utils'
 
@@ -33,9 +33,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </div>
         </ThemeProvider>
         <Analytics />
-        {process.env.NEXT_PUBLIC_GA_ID && (
-          <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
-        )}
+        <OptionalPageAnalytics />
       </body>
     </html>
   )

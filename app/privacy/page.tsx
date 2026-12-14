@@ -86,6 +86,11 @@ export default function PrivacyPolicyPage() {
                 We do not use advertising cookies, remarketing cookies, cross-site tracking cookies, or social media tracking pixels.
                 Vercel Analytics is privacy-focused and does not use cookies to identify individual users.
               </p>
+              <p className="mt-4">
+                If optional Google Analytics is enabled on this site, it starts only after you choose “Allow Google Analytics.”
+                Google receives the address of an eligible public page without the query, fragment, or referrer, plus ordinary connection and browser information.
+                We do not collect form values through this tag or enable advertising features. Turn it off in the analytics preferences on an eligible page.
+              </p>
             </section>
 
             <section className="mb-8">
